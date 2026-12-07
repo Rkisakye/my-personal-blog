@@ -244,6 +244,65 @@
             .member-header h2 { font-size: 23px; }
             .banner h1 { font-size: 30px; }
         }
+
+        /* ===== Extra device support: TVs, large monitors, touch screens, landscape phones ===== */
+        html {
+            -webkit-text-size-adjust: 100%;
+            text-size-adjust: 100%;
+        }
+
+        /* Clear focus ring for keyboards and TV remotes (arrow-key navigation) */
+        a:focus-visible,
+        button:focus-visible {
+            outline: 3px solid #a45c7b;
+            outline-offset: 3px;
+        }
+
+        body.dark-mode a:focus-visible,
+        body.dark-mode button:focus-visible {
+            outline-color: #e8a9c5;
+        }
+
+        /* Touch screens (phones, tablets): comfortable tap targets, no "stuck" hover lift */
+        @media (hover: none) and (pointer: coarse) {
+            .navigation a,
+            .navigation button {
+                min-height: 40px;
+                display: inline-flex;
+                align-items: center;
+                justify-content: center;
+            }
+        }
+
+        /* Phones held sideways: short screens, so keep the banner compact */
+        @media (orientation: landscape) and (max-height: 500px) {
+            .banner { min-height: 0; padding: 18px 20px; }
+            .banner h1 { font-size: clamp(28px, 5vw, 40px); }
+            main { margin-top: 22px; }
+        }
+
+        /* Large monitors and TVs: scale the whole page up so it stays readable from a distance */
+        @media (min-width: 1600px) { body { zoom: 1.1; } }
+        @media (min-width: 1920px) { body { zoom: 1.25; } }
+        @media (min-width: 2560px) { body { zoom: 1.6; } }
+        @media (min-width: 3400px) { body { zoom: 2.1; } }
+
+        @media (prefers-reduced-motion: reduce) {
+            *,
+            *::before,
+            *::after {
+                scroll-behavior: auto !important;
+                transition: none !important;
+            }
+        }
+
+        /* Very narrow screens (e.g. folded phones, smart watches): stack photo above the name */
+        @media (max-width: 300px) {
+            .member-header { flex-direction: column; text-align: center; }
+            .member-photo { flex: 0 0 auto; }
+            .banner h1 { font-size: 26px; }
+            .info-section h3 { font-size: 26px; }
+        }
     </style>
 </head>
 <body>
