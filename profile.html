@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Group Member | My Little Corner</title>
+    <style>
+        * { box-sizing: border-box; scroll-behavior: smooth; }
+
+        body {
+            margin: 0;
+            width: 100%;
+            background: #fffaf8;
+            color: #44353c;
+            font-family: Georgia, "Times New Roman", serif;
+            line-height: 1.8;
+            overflow-wrap: break-word;
+        }
+
+        a { text-decoration: none; }
+
+        .banner {
+            position: relative;
+            overflow: hidden;
+            min-height: 220px;
+            padding: 35px 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            background-color: #f8e6eb;
+            background-image:
+                linear-gradient(rgba(255, 248, 248, 0.15), rgba(255, 248, 248, 0.15)),
+                url("images/background.jpg");
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            border-bottom: 3px solid #edccd8;
+        }
+
+        .banner-content {
+            position: relative;
+            z-index: 2;
+            max-width: 100%;
+            padding: 15px 22px;
+            border-radius: 14px;
+            background: rgba(255, 250, 252, 0.82);
+        }
+
+        .banner h1 {
+            margin: 0;
+            color: #954e69;
+            font-family: "Brush Script MT", "Segoe Script", cursive;
+            font-size: clamp(32px, 5vw, 52px);
+            font-weight: normal;
+            line-height: 1.3;
+            overflow-wrap: anywhere;
+        }
+
+        .banner p { margin: 5px 0 0; color: #795564; font-size: 14px; }
+
+        .navigation {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 14px 10px;
+            background: #f3dfe6;
+            border-bottom: 1px solid #e8c6d4;
+        }
+
+        .navigation a {
+            padding: 7px 12px;
+            border-radius: 25px;
+            color: #78485d;
+            font-size: 14px;
+            transition: 0.2s;
+        }
+
+        .navigation a:hover,
+        .navigation a.current {
+            color: white;
+            background: #a45c7b;
+        }
+
+        .theme-button {
+            border: 1px solid #d8a9bd;
+            border-radius: 25px;
+            padding: 8px 13px;
+            background: #fffaf8;
+            color: #78485d;
+            font-family: inherit;
+            font-size: 14px;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .theme-button:hover { background: #a45c7b; color: white; }
+
+        main {
+            max-width: 850px;
+            width: 92%;
+            margin: 35px auto;
+        }
+
+        .member-header {
+            display: flex;
+            align-items: center;
+            gap: 24px;
+            margin-bottom: 30px;
+            padding: 10px 0 25px;
+            border-bottom: 1px solid #e8cbd6;
+            min-width: 0;
+        }
+
+        /* Consistent, smaller profile picture */
+        .member-photo {
+            display: block;
+            width: 145px;
+            height: 165px;
+            flex: 0 0 145px;
+            object-fit: cover;
+            border: 5px solid white;
+            outline: 1px solid #e6b9ca;
+            border-radius: 15px;
+            background: #f3dfe6;
+            box-shadow: 0 5px 16px #754b5b12;
+        }
+
+        .member-header > div { min-width: 0; flex: 1; }
+
+        .member-header h2 {
+            margin: 0;
+            color: #954e69;
+            font-family: "Brush Script MT", "Segoe Script", cursive;
+            font-size: clamp(30px, 5vw, 45px);
+            font-weight: normal;
+            line-height: 1.3;
+            overflow-wrap: anywhere;
+        }
+
+        .member-header p { margin: 8px 0 0; color: #795564; }
+
+        .info-section {
+            padding: 20px 5px;
+            border-bottom: 1px solid #e8cbd6;
+        }
+
+        .info-section h3 {
+            margin: 0 0 8px;
+            color: #9d5272;
+            font-family: "Brush Script MT", "Segoe Script", cursive;
+            font-size: 32px;
+            font-weight: normal;
+        }
+
+        .flower-icon {
+            color: #bd7894;
+            font-family: Arial, sans-serif;
+            font-size: 22px;
+            margin-left: 7px;
+        }
+
+        .info-section p { margin: 0; }
+        .divider { text-align: center; color: #bd7894; font-size: 18px; letter-spacing: 7px; padding-top: 10px; }
+
+        .back-link {
+            display: inline-block;
+            margin-top: 25px;
+            padding: 9px 18px;
+            border-radius: 25px;
+            background: #e8c3d2;
+            color: #684052;
+            transition: 0.2s;
+        }
+
+        .back-link:hover { background: #a45c7b; color: white; }
+
+        footer {
+            text-align: center;
+            padding: 25px 15px;
+            background: linear-gradient(120deg, #f2dce4, #fff0ef, #f2dce4);
+            color: #825267;
+            border-top: 2px solid #edccd8;
+        }
+
+        footer p { margin: 0; }
+        footer span { margin: 0 10px; font-size: 22px; }
+
+        /* Dark mode */
+        body.dark-mode { background: #211c24; color: #f2e8ee; }
+        body.dark-mode .navigation { background: #332632; border-color: #554052; }
+        body.dark-mode .navigation a { color: #f1dce7; }
+        body.dark-mode .navigation a:hover,
+        body.dark-mode .navigation a.current { background: #a45c7b; color: white; }
+        body.dark-mode .theme-button { background: #493648; color: #fff0f7; border-color: #93627d; }
+        body.dark-mode .member-header,
+        body.dark-mode .info-section { border-color: #51404e; }
+        body.dark-mode .member-header h2,
+        body.dark-mode .info-section h3 { color: #e8a9c5; }
+        body.dark-mode .member-header p,
+        body.dark-mode .info-section p { color: #f2e8ee; }
+        body.dark-mode .member-photo { background: #493648; border-color: #554052; outline-color: #93627d; }
+        body.dark-mode .back-link { background: #493648; color: #f8e5ee; }
+        body.dark-mode .back-link:hover { background: #a45c7b; color: white; }
+        body.dark-mode footer { background: #332632; border-color: #554052; color: #f1dce7; }
+        body.dark-mode .divider,
+        body.dark-mode .flower-icon { color: #e8a9c5; }
+        body.dark-mode .banner {
+            background-image:
+                linear-gradient(rgba(25, 18, 29, 0.35), rgba(25, 18, 29, 0.35)),
+                url("images/background.jpg");
+        }
+        body.dark-mode .banner-content { background: rgba(255, 245, 249, 0.9); }
+
+        img { max-width: 100%; }
+
+        @media (min-width: 651px) and (max-width: 1024px) {
+            main { width: 92%; }
+            .member-photo { width: 130px; height: 150px; flex-basis: 130px; }
+        }
+
+        @media (max-width: 650px) {
+            .banner { min-height: 190px; padding: 25px 12px; }
+            .banner-content { padding: 12px; }
+            .navigation { gap: 5px; padding: 10px 6px; }
+            .navigation a, .navigation button { padding: 7px 9px; font-size: 12px; }
+            main { width: 92%; margin: 22px auto; }
+            .member-header { gap: 16px; }
+            .member-photo {
+                width: 115px;
+                height: 140px;
+                flex-basis: 115px;
+            }
+            .member-header h2 { font-size: clamp(24px, 6vw, 32px); }
+            .info-section h3 { font-size: 29px; }
+            .info-section p { font-size: 15px; }
+        }
+
+        @media (max-width: 380px) {
+            .member-header { gap: 12px; }
+            .member-photo { width: 95px; height: 120px; flex-basis: 95px; }
+            .member-header h2 { font-size: 23px; }
+            .banner h1 { font-size: 30px; }
+        }
+    </style>
+</head>
+<body>
+    <header class="banner">
+        <div class="banner-content">
+            <h1 id="banner-title">My Little Corner</h1>
+            <p>A little space to share my story.</p>
+            <p style="color:#a2537b; font-size:20px;">──── ♡ ────</p>
+        </div>
+    </header>
+
+    <nav class="navigation" aria-label="Group member navigation">
+        <a href="index.html">Home</a>
+        <a data-member-link="member2" href="profile.html?person=member2">Kyazze Axam</a>
+        <a data-member-link="member3" href="profile.html?person=member3">Mugera Arafat</a>
+        <a data-member-link="member4" href="profile.html?person=member4">Natasha</a>
+        <a data-member-link="member5" href="profile.html?person=member5">Antonio</a>
+        <a data-member-link="member6" href="profile.html?person=member6">Farouq</a>
+        <button id="theme-toggle" class="theme-button" type="button">🌙 Dark Mode</button>
+    </nav>
+
+    <main>
+        <section class="member-header">
+            <img class="member-photo" id="photo"
+                 src="https://placehold.co/400x500/f1dfdf/87576b?text=Group+Member"
+                 alt="Group member profile image">
+            <div>
+                <h2 id="name">Group Member</h2>
+                <p id="tagline">A little introduction to who I am.</p>
+            </div>
+        </section>
+
+        <section class="info-section">
+            <h3>About Me <span class="flower-icon">✿</span></h3>
+            <p id="about"></p>
+            <div class="divider">──── ✿ ────</div>
+        </section>
+
+        <section class="info-section">
+            <h3>My Interests <span class="flower-icon">✿</span></h3>
+            <p id="interests"></p>
+            <div class="divider">──── ✿ ────</div>
+        </section>
+
+        <section class="info-section">
+            <h3>My Goals <span class="flower-icon">✿</span></h3>
+            <p id="goals"></p>
+        </section>
+
+        <a class="back-link" href="index.html">← Back to Homepage</a>
+    </main>
+
+    <footer>
+        <p><span>✿</span> IST 2205 | Personal Blog <span>✿</span></p>
+    </footer>
+
+    <script>
+        // These are editable sample biographies, not verified personal details.
+        const members = {
+            member2: {
+                name: "Kyazze Axam",
+                tagline: "Learning, growing and exploring new ideas.",
+                about: "I am a student who is working toward developing knowledge and practical skills in Information Systems and Technology. I enjoy learning with others and discovering how technology can help solve everyday challenges.",
+                interests: "My interests include technology, teamwork, exploring new ideas and learning useful digital skills.",
+                goals: "My goal is to continue improving academically, build practical experience and use my skills to contribute to meaningful projects."
+            },
+            member3: {
+                name: "Mugera Arafat",
+                tagline: "Curious about technology and its possibilities.",
+                about: "I am a student interested in learning how digital systems work and how they can make tasks easier. I value learning, collaboration and opportunities to improve my skills.",
+                interests: "My interests include computers, problem-solving, discovering new technologies and working with others on ideas.",
+                goals: "My goal is to strengthen my technical knowledge, gain experience and prepare for a career where I can create useful technology solutions."
+            },
+            member4: {
+                name: "Natasha",
+                tagline: "Creativity, learning and personal growth.",
+                about: "I am a student who enjoys discovering new things and developing both personal and academic skills. I believe that curiosity and consistency are important parts of learning.",
+                interests: "My interests include creative activities, learning new skills, technology and sharing ideas with others.",
+                goals: "My goal is to grow in confidence, do well in my studies and develop skills that will help me make a positive contribution in the future."
+            },
+            member5: {
+                name: "Antonio",
+                tagline: "Building skills one step at a time.",
+                about: "I am a student focused on learning, personal development and understanding how technology can be applied to real-world situations. I appreciate teamwork and practical learning experiences.",
+                interests: "My interests include technology, problem-solving, teamwork and exploring ways to improve everyday processes.",
+                goals: "My goal is to improve my academic performance, gain hands-on experience and develop a strong foundation for my future career."
+            },
+            member6: {
+                name: "Farouq",
+                tagline: "Always learning and looking ahead.",
+                about: "I am a student who is interested in building knowledge and developing skills for the future. I enjoy exploring ideas, learning from others and finding practical ways to approach challenges.",
+                interests: "My interests include digital technology, learning new skills, collaboration and creative problem-solving.",
+                goals: "My goal is to continue learning, gain practical experience and use my knowledge to work on projects that have a positive impact."
+            }
+        };
+
+        const params = new URLSearchParams(window.location.search);
+        const id = params.get("person");
+        const member = members[id];
+
+        if (member) {
+            document.title = member.name + " | My Little Corner";
+            document.getElementById("name").textContent = member.name;
+            document.getElementById("banner-title").textContent = member.name + "'s Corner";
+            document.getElementById("tagline").textContent = member.tagline;
+            document.getElementById("about").textContent = member.about;
+            document.getElementById("interests").textContent = member.interests;
+            document.getElementById("goals").textContent = member.goals;
+            document.getElementById("photo").alt = "Illustrative profile image for " + member.name;
+
+            const currentLink = document.querySelector('[data-member-link="' + id + '"]');
+            if (currentLink) currentLink.classList.add("current");
+        } else {
+            document.title = "Group Member | My Little Corner";
+            document.getElementById("name").textContent = "Choose a group member";
+            document.getElementById("banner-title").textContent = "Meet the Group";
+            document.getElementById("tagline").textContent = "Choose a name in the navigation to view a profile.";
+            document.getElementById("about").textContent = "Select one of the group members above to see their profile.";
+            document.getElementById("interests").textContent = "Each profile includes sample interests that can be edited by the group member.";
+            document.getElementById("goals").textContent = "Each profile includes sample goals that can be edited by the group member.";
+        }
+
+        const themeButton = document.getElementById("theme-toggle");
+        const savedTheme = localStorage.getItem("blog-theme");
+        if (savedTheme === "dark") document.body.classList.add("dark-mode");
+
+        function updateThemeButton() {
+            themeButton.textContent = document.body.classList.contains("dark-mode")
+                ? "☀️ Light Mode"
+                : "🌙 Dark Mode";
+        }
+
+        updateThemeButton();
+
+        themeButton.addEventListener("click", function () {
+            document.body.classList.toggle("dark-mode");
+            const isDark = document.body.classList.contains("dark-mode");
+            localStorage.setItem("blog-theme", isDark ? "dark" : "light");
+            updateThemeButton();
+        });
+    </script>
+</body>
+</html>

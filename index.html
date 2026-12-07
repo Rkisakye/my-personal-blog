@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Little Corner | Personal Blog</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            margin: 0;
+            width: 100%;
+            font-family: Georgia, "Times New Roman", serif;
+            background: #fffaf8;
+            color: #44353c;
+            line-height: 1.8;
+            overflow-wrap: break-word;
+        }
+
+        a { text-decoration: none; }
+
+        .banner {
+            position: relative;
+            overflow: hidden;
+            min-height: 245px;
+            padding: 40px 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            background-color: #f8e6eb;
+            background-image: url("images/background.jpg");
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+        }
+
+        .banner-content {
+            position: relative;
+            z-index: 2;
+            max-width: 750px;
+            padding: 8px 18px;
+            border-radius: 14px;
+            background: rgba(255, 245, 249, 0.78);
+        }
+
+        .banner h1 {
+            font-family: "Brush Script MT", "Segoe Script", cursive;
+            font-size: clamp(36px, 6vw, 62px);
+            font-weight: normal;
+            line-height: 1.25;
+            color: #954e69;
+            margin: 0 0 12px;
+        }
+
+        .banner p {
+            color: #795564;
+            font-size: 16px;
+            margin: 0;
+        }
+
+        .banner-heart {
+            color: #a2537b;
+            font-size: 25px;
+            margin-top: 8px;
+        }
+
+        .navigation {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            align-items: center;
+            gap: 8px;
+            padding: 14px 12px;
+            background: #f3dfe6;
+            border-bottom: 1px solid #e8c6d4;
+        }
+
+        .navigation a {
+            color: #78485d;
+            padding: 7px 15px;
+            border-radius: 25px;
+            font-size: 14px;
+            transition: 0.2s;
+        }
+
+        .navigation a:hover,
+        .navigation a.home-link {
+            background: #a45c7b;
+            color: white;
+        }
+
+        .theme-button {
+            border: 1px solid #d8a9bd;
+            border-radius: 25px;
+            padding: 8px 15px;
+            background: #fffaf8;
+            color: #78485d;
+            font-family: inherit;
+            font-size: 14px;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .theme-button:hover {
+            background: #a45c7b;
+            color: white;
+        }
+
+        main {
+            max-width: 1050px;
+            width: 92%;
+            margin: 35px auto;
+        }
+
+        .section {
+            display: flex;
+            align-items: center;
+            gap: 28px;
+            padding: 25px 10px;
+            margin-bottom: 12px;
+            border-bottom: 1px solid #e8cbd6;
+            min-width: 0;
+        }
+
+        .section:nth-of-type(even) {
+            flex-direction: row-reverse;
+        }
+
+        /* Smaller, consistent pictures on desktop and laptop screens */
+        .section-photo {
+            display: block;
+            width: 220px;
+            height: 170px;
+            flex: 0 0 220px;
+            object-fit: cover;
+            border: 5px solid #fff;
+            outline: 1px solid #e6b9ca;
+            border-radius: 15px;
+            background: #f3dfe6;
+            box-shadow: 0 5px 16px #754b5b12;
+        }
+
+        .section-text {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .section h2 {
+            color: #9d5272;
+            font-family: "Brush Script MT", "Segoe Script", cursive;
+            font-size: clamp(30px, 4vw, 43px);
+            font-weight: normal;
+            line-height: 1.3;
+            margin: 0 0 12px;
+        }
+
+        .flower-icon {
+            display: inline-block;
+            font-family: Arial, sans-serif;
+            font-size: 25px;
+            margin-left: 8px;
+            color: #bf7895;
+        }
+
+        .section p {
+            margin: 0;
+            font-size: 16px;
+        }
+
+        .divider {
+            text-align: center;
+            color: #bd7894;
+            letter-spacing: 7px;
+            margin: 0;
+            font-size: 19px;
+        }
+
+        .group-section {
+            text-align: center;
+            margin: 35px 0 15px;
+            padding: 28px 20px 35px;
+            border-radius: 20px;
+            background: linear-gradient(135deg, #f8e9ee, #fff4f2, #f5e2e9);
+            border: 1px solid #f0d6df;
+        }
+
+        .group-section h2 {
+            color: #954e69;
+            font-family: "Brush Script MT", "Segoe Script", cursive;
+            font-size: clamp(30px, 4vw, 42px);
+            font-weight: normal;
+            margin: 0 0 5px;
+        }
+
+        .group-section > p {
+            margin: 0 0 20px;
+            color: #795564;
+        }
+
+        .group-links {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 12px;
+        }
+
+        .group-links a {
+            display: inline-block;
+            min-width: 125px;
+            padding: 9px 16px;
+            border-radius: 30px;
+            background: #e8c3d2;
+            color: #684052;
+            font-size: 14px;
+            transition: 0.2s;
+        }
+
+        .group-links a:hover {
+            background: #a45c7b;
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        footer {
+            text-align: center;
+            padding: 27px 15px;
+            background: linear-gradient(120deg, #f2dce4, #fff0ef, #f2dce4);
+            color: #825267;
+            border-top: 2px solid #edccd8;
+        }
+
+        footer p { margin: 0; }
+        footer .footer-flower { font-size: 24px; margin: 0 12px; }
+
+        /* Dark mode */
+        body.dark-mode {
+            background: #211c24;
+            color: #f2e8ee;
+        }
+
+        body.dark-mode .navigation {
+            background: #332632;
+            border-color: #554052;
+        }
+
+        body.dark-mode .navigation a { color: #f1dce7; }
+
+        body.dark-mode .navigation a:hover,
+        body.dark-mode .navigation a.home-link {
+            background: #a45c7b;
+            color: white;
+        }
+
+        body.dark-mode .theme-button {
+            background: #493648;
+            color: #fff0f7;
+            border-color: #93627d;
+        }
+
+        body.dark-mode .section { border-color: #51404e; }
+
+        body.dark-mode .section h2,
+        body.dark-mode .group-section h2 {
+            color: #e8a9c5;
+        }
+
+        body.dark-mode .section p { color: #f2e8ee; }
+
+        body.dark-mode .section-photo {
+            background: #493648;
+            border-color: #554052;
+            outline-color: #93627d;
+        }
+
+        body.dark-mode .group-section {
+            background: #332632;
+            border-color: #554052;
+        }
+
+        body.dark-mode .group-section > p { color: #e5cbd8; }
+
+        body.dark-mode .group-links a {
+            background: #493648;
+            color: #f8e5ee;
+        }
+
+        body.dark-mode .group-links a:hover {
+            background: #a45c7b;
+            color: white;
+        }
+
+        body.dark-mode footer {
+            background: #332632;
+            border-color: #554052;
+            color: #f1dce7;
+        }
+
+        body.dark-mode .divider,
+        body.dark-mode .flower-icon { color: #e8a9c5; }
+
+        body.dark-mode .banner {
+            background-image:
+                linear-gradient(rgba(25, 18, 29, 0.35), rgba(25, 18, 29, 0.35)),
+                url("images/background.jpg");
+        }
+
+        body.dark-mode .banner h1 { color: #954e69; }
+        body.dark-mode .banner p { color: #503447; }
+        body.dark-mode .banner-content { background: rgba(255, 245, 249, 0.88); }
+
+        img { max-width: 100%; }
+
+        @media (min-width: 651px) and (max-width: 1024px) {
+            main { width: 92%; }
+            .section { gap: 22px; }
+            .section-photo {
+                width: 190px;
+                height: 150px;
+                flex-basis: 190px;
+            }
+        }
+
+        @media (max-width: 650px) {
+            .banner { min-height: 180px; padding: 25px 12px; }
+            .banner h1 { font-size: clamp(30px, 8vw, 42px); }
+            .banner p { font-size: 14px; }
+            .navigation { gap: 6px; padding: 10px 6px; }
+            .navigation a, .navigation button {
+                font-size: 12px;
+                padding: 8px 10px;
+            }
+            main { width: 92%; margin-top: 20px; }
+
+            .section,
+            .section:nth-of-type(even) {
+                flex-direction: column;
+                align-items: stretch;
+                gap: 16px;
+                padding: 20px 0 28px;
+            }
+
+            .section-photo {
+                width: 180px;
+                height: 140px;
+                flex: 0 0 auto;
+                max-width: 100%;
+                align-self: center;
+            }
+
+            .section h2 { font-size: 32px; }
+            .section p { font-size: 15px; }
+            .group-section { padding: 25px 12px; }
+            .group-links { gap: 9px; }
+            .group-links a { flex: 1 1 120px; min-width: 0; }
+        }
+
+        @media (max-width: 360px) {
+            main { width: 94%; }
+            .navigation a, .navigation button {
+                padding: 7px 8px;
+                font-size: 11px;
+            }
+            .section h2 { font-size: 29px; }
+            .group-section { padding: 22px 10px; }
+        }
+    </style>
+</head>
+
+<body>
+    <header class="banner">
+        <div class="banner-content">
+            <h1>Welcome to My Little Corner</h1>
+            <p>A space for my thoughts, dreams and the people who make it special.</p>
+            <div class="banner-heart">──── ♡ ────</div>
+        </div>
+    </header>
+
+    <nav class="navigation">
+        <a class="home-link" href="index.html">Home</a>
+        <a href="profile.html?person=member2">Kyazze Axam</a>
+        <a href="profile.html?person=member3">Mugera Arafat</a>
+        <a href="profile.html?person=member4">Natasha</a>
+        <a href="profile.html?person=member5">Antonio</a>
+        <a href="profile.html?person=member6">Farouq</a>
+        <button id="theme-toggle" class="theme-button" type="button">🌙 Dark Mode</button>
+    </nav>
+
+    <main>
+        <section class="section" id="about">
+            <img class="section-photo" src="images/profile.jpg" alt="A photo for my About Me section">
+            <div class="section-text">
+                <h2>About Me <span class="flower-icon">✿</span></h2>
+                <p>
+                    Hello! My name is Kisakye Rebekah Mwesigwa. I am a second-year
+                    Information Systems and Technology student who is interested
+                    in how technology can solve real-world problems. This blog is
+                    my little corner to share my journey, ideas and goals as I
+                    continue learning and growing.
+                </p>
+            </div>
+        </section>
+
+        <div class="divider">──── ✿ ────</div>
+
+        <section class="section" id="interests">
+            <img class="section-photo" src="images/interests.jpg" alt="A photo representing my interests">
+            <div class="section-text">
+                <h2>My Interests <span class="flower-icon">✿</span></h2>
+                <p>
+                    I enjoy exploring creative ideas, learning new skills and
+                    discovering how technology can make everyday tasks easier.
+                    I also appreciate activities that let me express myself,
+                    think creatively and find inspiration in the little things.
+                </p>
+            </div>
+        </section>
+
+        <div class="divider">──── ✿ ────</div>
+
+        <section class="section" id="goals">
+            <img class="section-photo" src="https://placehold.co/600x400/eadbd8/87576b?text=My+Goals" alt="Photo representing my goals">
+            <div class="section-text">
+                <h2>My Goals <span class="flower-icon">✿</span></h2>
+                <p>
+                    My goal is to grow academically, personally and professionally.
+                    I hope to strengthen my technical skills, gain practical
+                    experience and build a meaningful career. I believe that
+                    consistency and a willingness to learn can help me make a
+                    positive difference in my community.
+                </p>
+            </div>
+        </section>
+
+        <section class="group-section" id="group">
+            <h2>Meet My Group</h2>
+            <p>Get to know the people I am working with.</p>
+            <div class="group-links">
+                <a href="profile.html?person=member2">Kyazze Axam →</a>
+                <a href="profile.html?person=member3">Mugera Arafat →</a>
+                <a href="profile.html?person=member4">Natasha →</a>
+                <a href="profile.html?person=member5">Antonio →</a>
+                <a href="profile.html?person=member6">Farouq →</a>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p><span class="footer-flower">✿</span> IST 2205 &nbsp; | &nbsp; Personal Blog <span class="footer-flower">✿</span></p>
+    </footer>
+
+    <script>
+        const themeButton = document.getElementById("theme-toggle");
+        const savedTheme = localStorage.getItem("blog-theme");
+
+        if (savedTheme === "dark") {
+            document.body.classList.add("dark-mode");
+        }
+
+        function updateThemeButton() {
+            themeButton.textContent = document.body.classList.contains("dark-mode")
+                ? "☀️ Light Mode"
+                : "🌙 Dark Mode";
+        }
+
+        updateThemeButton();
+
+        themeButton.addEventListener("click", function () {
+            document.body.classList.toggle("dark-mode");
+            const isDark = document.body.classList.contains("dark-mode");
+            localStorage.setItem("blog-theme", isDark ? "dark" : "light");
+            updateThemeButton();
+        });
+    </script>
+</body>
+</html>
